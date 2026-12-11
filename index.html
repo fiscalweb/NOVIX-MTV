@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10111b">
+  <meta name="description" content="NOVIX MTV — música, videoclipes, artistas e descobertas musicais.">
+  <title>NOVIX MTV — Música, Letras e Clipes</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NOVIX MTV início">
+      <span class="brand-novix">NOVIX</span>
+      <span class="brand-mtv"><span class="tv-icon">▶</span> MTV</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <a href="#inicio" class="active">Início</a>
+      <a href="#musicas">Músicas</a>
+      <a href="#videos">Videoclipes</a>
+      <a href="#artistas">Artistas</a>
+      <a href="#favoritos">Favoritos</a>
+    </nav>
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> SEU UNIVERSO MUSICAL</span>
+        <h1>A música que<br><span>move você.</span></h1>
+        <p>Descubra sons, encontre artistas e assista a videoclipes. Tudo em um só lugar.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#musicas">Explorar músicas <span>→</span></a>
+          <a class="btn btn-ghost" href="#videos">Ver videoclipes</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Arte abstrata musical">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-disc"><div class="disc-center">N<span>▶</span></div></div>
+        <div class="floating-tag tag-top">NOVOS SONS</div>
+        <div class="floating-tag tag-bottom">NOVIX MTV</div>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="Busca musical">
+      <div class="search-heading">
+        <div><span class="eyebrow">ENCONTRE SEU SOM</span><h2>O que você quer ouvir?</h2></div>
+        <span class="search-note">Pesquise músicas, artistas ou estilos</span>
+      </div>
+      <form id="searchForm" class="search-form">
+        <span class="search-symbol">⌕</span>
+        <input id="searchInput" type="search" placeholder="Ex.: sertanejo, rock, nome do artista..." autocomplete="off">
+        <button class="btn btn-primary" type="submit">Buscar</button>
+      </form>
+      <div class="quick-search">
+        <span>Em alta:</span>
+        <button data-query="sertanejo">Sertanejo</button>
+        <button data-query="rock">Rock</button>
+        <button data-query="gospel">Gospel</button>
+        <button data-query="pop">Pop</button>
+        <button data-query="jazz">Jazz</button>
+      </div>
+    </section>
+
+    <section class="section" id="musicas">
+      <div class="section-heading">
+        <div><span class="eyebrow">DESCUBRA</span><h2>Músicas para explorar</h2></div>
+        <span class="section-subtitle">Faixas gratuitas disponíveis no Internet Archive</span>
+      </div>
+      <div class="genre-row" id="genreRow">
+        <button class="genre-chip selected" data-genre="music">Tudo</button>
+        <button class="genre-chip" data-genre="sertanejo">Sertanejo</button>
+        <button class="genre-chip" data-genre="rock">Rock</button>
+        <button class="genre-chip" data-genre="gospel">Gospel</button>
+        <button class="genre-chip" data-genre="jazz">Jazz</button>
+        <button class="genre-chip" data-genre="electronic">Eletrônica</button>
+        <button class="genre-chip" data-genre="classical">Clássica</button>
+      </div>
+      <div id="musicStatus" class="status-line">Escolha um estilo ou pesquise para carregar músicas.</div>
+      <div class="track-grid" id="trackGrid"></div>
+      <div class="center-actions"><button id="loadMore" class="btn btn-outline" hidden>Carregar mais</button></div>
+    </section>
+
+    <section class="video-section section" id="videos">
+      <div class="section-heading">
+        <div><span class="eyebrow">TELA CHEIA DE SOM</span><h2>Videoclipes</h2></div>
+        <span class="section-subtitle">Encontre vídeos no YouTube</span>
+      </div>
+      <div class="video-feature">
+        <div class="video-placeholder"><div class="big-play">▶</div><span>SEU PRÓXIMO CLIPE COMEÇA AQUI</span></div>
+        <div class="video-copy">
+          <span class="eyebrow">NOVIX MTV VÍDEOS</span>
+          <h3>Seu artista favorito está a um clique.</h3>
+          <p>Pesquise videoclipes e abra os resultados no YouTube. Você também pode colar um link de vídeo para assistir aqui, quando a incorporação estiver liberada pelo canal.</p>
+          <form id="videoSearchForm" class="video-search">
+            <input id="videoSearchInput" type="search" placeholder="Nome da música ou artista">
+            <button class="btn btn-primary" type="submit">Buscar clipes</button>
+          </form>
+          <div class="video-link" id="videoSearchResult" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="embed-tools">
+        <div><strong>Já tem um link do YouTube?</strong><span>Cole abaixo para abrir o vídeo dentro do site, se permitido.</span></div>
+        <form id="embedForm"><input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="Link do YouTube"><button class="btn btn-outline" type="submit">Abrir vídeo</button></form>
+      </div>
+      <div class="video-player-wrap" id="videoPlayerWrap" hidden>
+        <div class="responsive-video"><iframe id="youtubeFrame" title="Reprodutor de vídeo do YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      </div>
+    </section>
+
+    <section class="section split-section" id="artistas">
+      <div class="artist-card">
+        <span class="eyebrow">ARTISTAS</span>
+        <h2>Descubra quem<br>faz a música.</h2>
+        <p>Pesquise a trajetória, os lançamentos e os vídeos dos seus artistas preferidos.</p>
+        <form id="artistForm" class="inline-search"><input id="artistInput" placeholder="Nome do artista"><button aria-label="Pesquisar artista">→</button></form>
+        <div id="artistResult" class="artist-result"></div>
+      </div>
+      <div class="lyrics-card">
+        <span class="eyebrow">LETRAS E SIGNIFICADOS</span>
+        <div class="lyrics-icon">♫</div>
+        <h2>Encontre a letra<br>da sua música.</h2>
+        <p>Busque letras e traduções em serviços especializados. O NOVIX MTV direciona para páginas autorizadas, sem copiar conteúdo protegido.</p>
+        <form id="lyricsForm" class="inline-search"><input id="lyricsInput" placeholder="Nome da música ou artista"><button aria-label="Pesquisar letra">→</button></form>
+        <div id="lyricsResult" class="artist-result"></div>
+      </div>
+    </section>
+
+    <section class="section favorites-section" id="favoritos">
+      <div class="section-heading">
+        <div><span class="eyebrow">SUA COLEÇÃO</span><h2>Músicas favoritas</h2></div>
+        <span class="section-subtitle">Salvas neste dispositivo</span>
+      </div>
+      <div id="favoritesGrid" class="track-grid"></div>
+      <p id="favoritesEmpty" class="empty-state">Ainda não há favoritas. Toque no coração de uma música para guardá-la aqui.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#"><span class="brand-novix">NOVIX</span><span class="brand-mtv"><span class="tv-icon">▶</span> MTV</span></a>
+    <p>Descubra. Ouça. Assista.</p>
+    <small>As músicas e os vídeos são fornecidos por serviços externos. A disponibilidade e as licenças dependem de cada conteúdo.</small>
+    <small class="copyright">NOVIX MTV — projeto independente, sem vínculo com marcas de terceiros.</small>
+  </footer>
+
+  <div class="player-bar" id="playerBar">
+    <div class="now-playing"><div class="mini-cover" id="miniCover">♫</div><div><strong id="nowTitle">Escolha uma música</strong><span id="nowArtist">NOVIX MTV</span></div></div>
+    <div class="player-controls"><button id="prevBtn" title="Anterior">|◀</button><button id="playPauseBtn" class="play-main" title="Reproduzir ou pausar">▶</button><button id="nextBtn" title="Próxima">▶|</button></div>
+    <div class="player-progress"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    <audio id="audioPlayer" preload="none"></audio>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
